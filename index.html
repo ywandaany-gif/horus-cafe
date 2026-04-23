@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hórus Cafeteria</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Playfair+Display:wght@500&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+    .insta p {
+  opacity: 0.7;
+  margin-bottom: 10px;
+}
+
+.insta a {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  color: #ffd76a;
+  text-decoration: none;
+  position: relative;
+}
+
+.insta a::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: #ffd76a;
+  bottom: -5px;
+  left: 0;
+  transform: scaleX(0);
+  transition: 0.3s;
+}
+
+.insta a:hover::after {
+  transform: scaleX(1);
+}
+
+/* BASE */
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: radial-gradient(circle at 50% 20%, #0f2c23, #020a08 80%);
+  color: #f5e6c8;
+  overflow-x: hidden;
+}
+
+/* HERO */
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(255,215,120,0.15), transparent 70%);
+  top: 10%;
+  filter: blur(80px);
+}
+
+/* TITULO */
+.title {
+  font-family: 'Cinzel', serif;
+  font-size: 4.5rem;
+  color: #ffd76a;
+  position: relative;
+  letter-spacing: 2px;
+}
+
+.title::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 120%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.6), transparent);
+  animation: shine 3.5s infinite;
+}
+
+@keyframes shine {
+  100% { left: 120%; }
+}
+
+.subtitle {
+  margin-top: 15px;
+  letter-spacing: 4px;
+  opacity: 0.8;
+}
+
+.enter-btn {
+  margin-top: 30px;
+  padding: 15px 40px;
+  border-radius: 30px;
+  border: 1px solid #ffd76a;
+  background: transparent;
+  color: #ffd76a;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.enter-btn:hover {
+  background: #ffd76a;
+  color: black;
+}
+
+/* SEÇÕES */
+section {
+  padding: 100px 40px;
+}
+
+/* GALERIA */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+  gap: 30px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 25px;
+  transition: 0.4s;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.gallery img:hover {
+  transform: scale(1.05);
+}
+
+/* GATO */
+.cat-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 80px;
+  flex-wrap: wrap;
+}
+
+.cat-wrapper {
+  position: relative;
+}
+
+.cat-img {
+  width: 260px;
+  filter: drop-shadow(0 0 40px rgba(255,215,120,0.3));
+}
+
+.eye {
+  position: absolute;
+  width: 08px;
+  height: 08px;
+  background: #ffd76a;
+  border-radius: 50%;
+}
+
+/* FUMAÇA CAFÉ */
+.steam {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  filter: blur(4px);
+  animation: steamUp 4s infinite ease-in;
+}
+
+@keyframes steamUp {
+  0% { transform: translateY(0) scale(1); opacity: 0.4; }
+  100% { transform: translateY(-80px) scale(2); opacity: 0; }
+}
+
+/* CARDÁPIO */
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+  gap: 30px;
+}
+
+.menu div {
+  padding: 25px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,215,106,0.2);
+  backdrop-filter: blur(10px);
+  transition: 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+/* efeito brilho nos cards */
+.menu div::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 100%;
+  top: 0;
+  left: -100%;
+  background: linear-gradient(120deg, transparent, rgba(255,215,106,0.15), transparent);
+  transition: 0.5s;
+}
+
+.menu div:hover::before {
+  left: 100%;
+}
+
+.menu div:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.menu h3 {
+  font-family: 'Playfair Display', serif;
+  color: #ffd76a;
+}
+
+/* FADE */
+.fade {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 1s;
+}
+
+.fade.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="audio/Download (4).mp4">
+</audio>
+
+<section class="hero fade">
+<div>
+<h1 class="title">Hórus Cafeteria</h1>
+<p class="subtitle">CAFÉ • ARTE • ACOLHIMENTO</p>
+<button class="enter-btn" onclick="scrollToMenu()">Entrar</button>
+</div>
+</section>
+
+<section class="fade">
+<h2 style="text-align:center;">Arte 🎨</h2>
+
+<div class="gallery">
+<img src="img/foto1.jpg.png">
+<img src="img/foto2.jpg.png">
+<img src="img/foto3.jpg.png">
+<img src="img/foto4.jpg.jpg">
+</div>
+</section>
+
+<section class="fade">
+<div class="cat-area">
+
+<div class="cat-wrapper">
+<img src="img/images-removebg-preview.png" class="cat-img">
+
+<div class="eye" id="eye1" style="top:50px; left:85px;"></div>
+<div class="eye" id="eye2" style="top:50px; left:115px;"></div>
+
+</div>
+
+<div>
+<h2>Nosso mascote</h2>
+<p>Ele observa cada movimento seu…</p>
+</div>
+
+</div>
+</section>
+
+<section id="menu" class="fade">
+<h2 style="text-align:center;">Cardápio</h2>
+
+<div class="menu">
+
+<div><h3>Cafés Gelados</h3>
+Mocha — R$16<br>Café gelado — R$12<br>Affogato — R$18<br>Matcha latte — R$16</div>
+
+<div><h3>Cafés Quentes</h3>
+Cappuccino — R$10<br>Espresso — R$6<br>Mocha — R$14<br>Matcha — R$14</div>
+
+<div><h3>Favoritos</h3>
+Gelado de Ovomaltine — R$16<br>Hórus latte — R$16<br>Gelado de Paçoca — R$16<br>Cappuccino com Nutella — R$14</div>
+
+<div><h3>Panquecas</h3>
+Nutella — R$18<br>Ovomaltine — R$18<br>KitKat — R$18<br>Doce de leite — R$18</div>
+
+<div><h3>Milkshake</h3>
+Ovomaltine — R$18<br>Café — R$18<br>Oreo — R$18<br>Paçoca — R$18</div>
+
+<div><h3>Salgados</h3>
+Torta de frango — R$14<br>Pão de queijo recheado — R$14<br>Toast — R$12<br>Pão de queijo — R$10</div>
+
+<div><h3>Bebidas</h3>
+Chá gelado — R$8<br>Refrigerante — R$6<br>Água — R$4</div>
+
+</div>
+</section>
+
+<script>
+
+/* música */
+document.addEventListener("click", ()=>{
+let m = document.getElementById("music");
+m.volume = 0.4;
+m.play();
+},{once:true});
+
+/* scroll */
+function scrollToMenu(){
+document.getElementById("menu").scrollIntoView({behavior:"smooth"});
+}
+
+/* olhos */
+document.addEventListener("mousemove", e=>{
+document.querySelectorAll(".eye").forEach(eye=>{
+let rect = eye.getBoundingClientRect();
+let dx = (e.clientX - rect.left) * 0.02;
+let dy = (e.clientY - rect.top) * 0.02;
+eye.style.transform = `translate(${dx}px, ${dy}px)`;
+});
+});
+
+/* fade */
+const obs = new IntersectionObserver(entries=>{
+entries.forEach(e=>{
+if(e.isIntersecting){
+e.target.classList.add("show");
+}
+});
+});
+
+document.querySelectorAll(".fade").forEach(el=>obs.observe(el));
+
+/* fumaça suave */
+let cat = document.querySelector(".cat-wrapper");
+
+setInterval(()=>{
+let s = document.createElement("div");
+s.className = "steam";
+s.style.left = (90 + Math.random()*40) + "px";
+s.style.top = "20px";
+cat.appendChild(s);
+setTimeout(()=>s.remove(),4000);
+},1200);
+
+</script>
+<div class="insta">
+  <p>Siga nosso Instagram</p>
+  <a href="https://www.instagram.com/horuscafeteria/" target="_blank">
+    @horuscafeteria
+
+  </a>
+</div>
+</body>
+</html>
+
